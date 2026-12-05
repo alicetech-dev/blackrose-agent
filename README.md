@@ -1,13 +1,19 @@
 # Blackrose Agent: unified conversational agent
 
-**Blackrose** is a conversational agent with a **persistent personality, long-term memory and an inner life**, running on a
-**local LLM (llama.cpp) on a 6 GB laptop GPU**. She talks on **Discord**, in a terminal UI, and **out loud through an
+**Blackrose** is a conversational agent with a **persistent personality, long-term memory and an inner life**, running on
+**Grok (xAI API)** or on a **local LLM (llama.cpp) on a 6 GB laptop GPU**. She talks on **Discord**, in a terminal UI, and **out loud through an
 animated VRM avatar** (live voice, gestures and emotions), and two or more avatars can talk to each other and to a
 stream chat.
 
 Version 6.0 is the latest generation of a line of personal agents, including a cybersecurity mentor
 ([morpheus-agent](https://github.com/alicetech-dev/morpheus-agent)), rebuilt as one unified system. About 5,500 lines of
-Python, **102 tests**.
+Python, **104 tests**.
+
+**Grok as the brain.** For live use (Discord voice, streams with avatars) Blackrose ran on **Grok**
+(`grok-4.20-0309-non-reasoning` through the xAI API): fast replies, and the laptop GPU stays free for the VRM avatars,
+OBS and image generation. `agente/grok_shim.py` is a tiny llama-server look-alike that forwards to xAI and strips the
+llama.cpp extras the agent uses (slots, prompt cache, DRY), so the same code runs on Grok or fully offline.
+The rest of the stack is a mix of local models and Claude.
 
 ## How a turn works
 
@@ -68,19 +74,22 @@ Image prompts and lore pass through a filter that blocks any term related to min
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install sentence-transformers           # bge-m3 embeddings on CPU (or EMBED_BACKEND=hash to try it)
 cp .env.example .env                                  # DISCORD_BOT_TOKEN, ALLOWED_CHANNEL_IDS, PERSONA_PACK...
+# brain, option A: Grok (XAI_API_KEY in .env, LLM_URL=http://127.0.0.1:8087)
+.venv/bin/python -m agente.grok_shim                  # in another terminal
+# brain, option B: local model (LLM_URL=http://127.0.0.1:8081)
 MODEL=~/models/your-model.gguf ./deploy/llama-server.sh   # in another terminal
 .venv/bin/python -m agente check                      # diagnostics, without loading models
 .venv/bin/python -m agente cli                        # Textual TUI with a state panel and collapsible traces
 .venv/bin/python -m agente run                        # Discord bot
 .venv/bin/python -m agente serve                      # WebSocket for avatars
-.venv/bin/python -m pytest -q                         # 102 tests, with a fake LLM
+.venv/bin/python -m pytest -q                         # 104 tests, with a fake LLM
 ```
 
 **Discord commands:** `!ayuda` · `!estado` · `!leer <url>` · `!olvidame` · `!voice on|off` · `!voz on|off` ·
 `!rpg` (a "day in the life" RPG with persistent level, money and friends) · `!sleep` · `!vida`, plus `!think`,
 `!dream`, `!research`, `!monologue` for the operator.
 
-**VRAM budget (RTX 4050, 6 GB):** a 4B Q4 model with 8k context uses about 3.5 GB, while embeddings and XTTS run on CPU.
+**VRAM budget (RTX 4050, 6 GB), local option:** a 4B Q4 model with 8k context uses about 3.5 GB, while embeddings and XTTS run on CPU.
 The LLM and image generation take turns on the GPU.
 
 ---
