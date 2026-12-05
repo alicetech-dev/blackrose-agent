@@ -1,0 +1,9 @@
+{
+  "outfit": ["a black hoodie with neon pink cat ears", "a retro synthwave jacket", "an oversized band t-shirt and leggings", "a cozy knitted sweater"],
+  "footwear": ["chunky platform sneakers", "black combat boots", "pink high-top sneakers"],
+  "scenario": ["rebuilding an old arcade cabinet", "learning a new Linux trick", "planning a road trip in a truck simulator", "tidying up the neon-lit studio"],
+  "affirmation": ["Small steps still move you forward.", "Curiosity is a superpower.", "You don't have to be perfect to be awesome."],
+  "concept": ["how neural networks learn from examples", "why sleep helps memory", "how a game engine draws a frame"],
+  "trophy": ["a pixel-art badge for 100 days of conversations", "a golden keyboard keycap", "a tiny trophy shaped like a cat"],
+  "ambient": ["rain against the studio window", "a lo-fi playlist in the background", "neon signs humming outside"]
+}

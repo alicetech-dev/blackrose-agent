@@ -1,0 +1,18 @@
+[Unit]
+Description=Blackrose Agent — agente conversacional (Discord)
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/blackrose-agent
+ExecStart=/opt/blackrose-agent/.venv/bin/python -m agente run
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=blackrose-agent
+
+[Install]
+WantedBy=multi-user.target
