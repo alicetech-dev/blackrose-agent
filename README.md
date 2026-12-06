@@ -1,3 +1,5 @@
+<img src=".github/brand/header.svg" width="100%" alt="Blackrose Agent: unified conversational agent · a Blackrose Corporation product" />
+
 # Blackrose Agent: unified conversational agent
 
 **Blackrose** is a conversational agent with a **persistent personality, long-term memory and an inner life**, running on
@@ -93,4 +95,13 @@ MODEL=~/models/your-model.gguf ./deploy/llama-server.sh   # in another terminal
 The LLM and image generation take turns on the GPU.
 
 ---
-Made by [alicetech-dev](https://github.com/alicetech-dev). Code comments are in Spanish.
+<sub>Code comments are in Spanish.</sub>
+
+<div align="center">
+
+<img src=".github/brand/logo.svg" width="380" alt="Blackrose Corporation" />
+
+**A Blackrose Corporation product** · founded and led by **Blackrose**, founder &amp; CEO · [github.com/alicetech-dev](https://github.com/alicetech-dev)<br>
+<sub>Un producto de Blackrose Corporation · fundada y dirigida por Blackrose, fundadora y CEO</sub>
+
+</div>
